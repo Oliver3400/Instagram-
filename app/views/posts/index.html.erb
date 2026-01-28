@@ -1,0 +1,27 @@
+<h1 class="mb-4">Posts</h1>
+
+<div class="row">
+  <% @posts.each do |post| %>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <% if post.image.attached? %>
+          <%= image_tag post.image.variant(resize_to_limit: [300, 300]), class: "card-img-top" %>
+        <% else %>
+          <%= image_tag "placeholder.png", class: "card-img-top" %>
+        <% end %>
+        <div class="card-body">
+          <p class="card-text"><%= post.description %></p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <%= link_to "Show", post, class: "btn btn-primary btn-sm" %>
+          <% if post.user == current_user %>
+            <%= link_to "Editar", edit_post_path(post), class: "btn btn-warning btn-sm me-1" %>
+            <%= form_with model: post, url: post_path(post), method: :delete, local: true do |f| %>
+  <%= f.submit "Eliminar", data: { confirm: "¿Seguro que quieres borrar este post?" }, class: "btn btn-danger" %>
+<% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

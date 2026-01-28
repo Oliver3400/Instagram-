@@ -1,0 +1,23 @@
+<h1 class="mb-4">Post</h1>
+
+<div class="card shadow-sm">
+  <% if @post.image.attached? %>
+    <%= image_tag @post.image.variant(resize_to_limit: [600, 600]), class: "card-img-top" %>
+  <% else %>
+    <%= image_tag "placeholder.png", class: "card-img-top" %>
+  <% end %>
+
+  <div class="card-body">
+    <p class="card-text"><%= @post.description %></p>
+  </div>
+
+  <div class="card-footer d-flex justify-content-between">
+    <%= link_to "Atras", posts_path, class: "btn btn-secondary btn-sm" %>
+    <% if @post.user == current_user %>
+      <div>
+        <%= link_to "Editar", edit_post_path(@post), class: "btn btn-warning btn-sm me-1" %>
+        
+      </div>
+    <% end %>
+  </div>
+</div>
